@@ -235,11 +235,12 @@ async def createEvent(details: InputEventDetails, info: Info) -> EventType:
     else:
         event_instance.club_category = Club_Body_Category_Type.club
 
-    # SLO's events for a supervisory body need no CC (and SLC) approval,
+    # SLO's events need no CC (and SLC) approval,
     # they go directly to SLO for the room approval
-    submit_to_slo = (
-        user["role"] == "slo"
-        and event_instance.club_category == Club_Body_Category_Type.admin
+    submit_to_slo = user["role"] == "slo" and event_instance.club_category in (
+        Club_Body_Category_Type.admin,
+        Club_Body_Category_Type.club,
+        Club_Body_Category_Type.body,
     )
     if submit_to_slo:
         event_instance.status.state = Event_State_Status.pending_room

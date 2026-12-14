@@ -104,8 +104,8 @@ Note: This automated email has been generated from the Clubs Council website. Fo
 """  # noqa: E501
 )
 
-# email template for SLO(Student Life Office) when it submits an event for a
-# supervisory body. The event goes directly to pending_room, CC(Clubs Council)
+# email template for SLO(Student Life Office) when it submits an event f
+# The event goes directly to pending_room, CC(Clubs Council)
 # is only informed.
 SLO_SUBMITTED_EVENT_SUBJECT = Template(
     """
